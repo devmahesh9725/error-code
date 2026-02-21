@@ -18,10 +18,33 @@ function createUser(name, age = 0, active = true) {
   };
 }
 
+function setDefaults(config) {
+  return {
+    timeout: config.timeout || 5000,
+    retries: config.retries || 3,
+    debug: config.debug || false,
+    port: config.port || 3000
+  };
+}
+
+function processData(data, filter = null, transform = undefined) {
+  const f = filter || (x => x);
+  const t = transform || (x => x);
+  return data.filter(f).map(t);
+}
+
+function configureOptions(opts) {
+  const config = {
+    enabled: opts.enabled || true,
+    level: opts.level || 1,
+    threshold: opts.threshold || 0
+  };
+  return config;
+}
+
 const user1 = createUser("Alice", 0, false);
+const conf = setDefaults({ timeout: 0, retries: false });
 console.log(user1);
+console.log(conf);
 
-const text1 = formatText("test", { padding: 0, uppercase: false });
-console.log(text1);
-
-module.exports = { formatText, createUser };
+module.exports = { formatText, createUser, setDefaults, processData, configureOptions };
