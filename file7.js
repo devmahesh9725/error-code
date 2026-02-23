@@ -1,45 +1,28 @@
-function copyUser(user) {
-  return {
-    ...user,
-    address: user.address
-  };
+async function fetchData(ids) {
+  const results = [];
+  ids.forEach(async (id) => {
+    const response = await fetch(`/api/data/${id}`);
+    const json = await response.json();
+    results.push(json);
+  });
+  return results;
 }
 
-function updateCity(user, city) {
-  const newUser = copyUser(user);
-  newUser.address.city = city;
-  return newUser;
-}
-
-function cloneObject(obj) {
-  const copy = {};
-  for (let key in obj) {
-    copy[key] = obj[key];
+async function fetchDataBatch(ids) {
+  const results = [];
+  for (const id of ids) {
+    results.push(await fetch(`/api/data/${id}`).then(r => r.json()));
   }
-  return copy;
+  return results;
 }
 
-function deepMerge(obj1, obj2) {
-  const result = {...obj1};
-  for (let key in obj2) {
-    if (typeof obj2[key] === 'object') {
-      result[key] = {...obj2[key]};
-    } else {
-      result[key] = obj2[key];
-    }
-  }
-  return result;
+
+
+async function main() {
+  const data = await fetchData([1, 2, 3]);
+  console.log(data);
 }
 
-function shallowClone(obj) {
-  return {...obj};
-}
+main();
 
-const original = {
-  name: "John",
-  address: { city: "NYC", zip: "10001" }
-};
-
-console.log(original.address.city);
-
-module.exports = { copyUser, updateCity, cloneObject, deepMerge, shallowClone };
+module.exports = { fetchData, fetchDataBatch, processAllData };

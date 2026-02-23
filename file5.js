@@ -16,15 +16,7 @@ async function fetchDataBatch(ids) {
   return results;
 }
 
-async function processAllData(ids, transform) {
-  const data = [];
-  ids.map(async (id) => {
-    const res = await fetch(`/api/data/${id}`);
-    const item = await res.json();
-    data.push(transform(item));
-  });
-  return data;
-}
+
 
 async function main() {
   const data = await fetchData([1, 2, 3]);

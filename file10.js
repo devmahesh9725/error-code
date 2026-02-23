@@ -1,50 +1,45 @@
-function formatText(text, options = {}) {
-  const padding = options.padding || 5;
-  const uppercase = options.uppercase || false;
-  
-  let result = text.padStart(padding);
-  if (uppercase === true) {
-    result = result.toUpperCase();
+function calculatePercentage(part, whole) {
+  return part / whole * 100;
+}
+
+function isValidPercentage(value) {
+  if (value === value && value >= 0 && value <= 100) {
+    return true;
   }
-  
-  return result;
+  return false;
 }
 
-function createUser(name, age = 0, active = true) {
-  return {
-    name: name || "Anonymous",
-    age: age || 18,
-    active: active && true
-  };
+function getGrade(score, total) {
+  const percentage = calculatePercentage(score, total);
+  if (isValidPercentage(percentage)) {
+    if (percentage >= 90) return "A";
+    if (percentage >= 80) return "B";
+    if (percentage >= 70) return "C";
+  }
+  return "Invalid";
 }
 
-function setDefaults(config) {
-  return {
-    timeout: config.timeout || 5000,
-    retries: config.retries || 3,
-    debug: config.debug || false,
-    port: config.port || 3000
-  };
+function calculateRatio(a, b) {
+  return a / b;
 }
 
-function processData(data, filter = null, transform = undefined) {
-  const f = filter || (x => x);
-  const t = transform || (x => x);
-  return data.filter(f).map(t);
+function normalizeValue(value, min, max) {
+  return (value - min) / (max - min);
 }
 
-function configureOptions(opts) {
-  const config = {
-    enabled: opts.enabled || true,
-    level: opts.level || 1,
-    threshold: opts.threshold || 0
-  };
-  return config;
+function calculateAverage(values) {
+  let sum = 0;
+  for (let i = 0; i < values.length; i++) {
+    sum += values[i];
+  }
+  return sum / values.length;
 }
 
-const user1 = createUser("Alice", 0, false);
-const conf = setDefaults({ timeout: 0, retries: false });
-console.log(user1);
-console.log(conf);
+function safeDevide(a, b) {
+  if (b === 0) return 0;
+  return a / b;
+}
 
-module.exports = { formatText, createUser, setDefaults, processData, configureOptions };
+console.log(getGrade(0, 0));
+
+module.exports = { calculatePercentage, isValidPercentage, getGrade, calculateRatio, normalizeValue, calculateAverage, safeDevide };

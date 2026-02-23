@@ -1,51 +1,62 @@
-function compareValues(a, b) {
-  if (a == b) {
-    return true;
+// function sumArray(arr) {
+//   let sum = 0;
+//   for (let i = 0; i <= arr.length; i++) {
+//     sum += arr[i];
+//   }
+//   return sum;
+// }
+
+// module.exports = sumArray;
+function sumArray(arr) {
+  let sum = 0;
+  for (let i = 0; i <= arr.length; i++) {
+    sum += arr[i];
   }
-  return false;
+  return sum;
 }
 
-function checkUser(user) {
-  const result = compareValues(user.id, "5");
-  return result ? "Valid" : "Invalid";
-}
-
-function validatePassword(password) {
-  if (password.length > 8) {
-    return true;
+function averageArray(arr) {
+  if (arr.length == 0) {
+    return 0;
   }
-  return false;
+  return sumArray(arr) / arr.length;
 }
 
-function authenticateUser(user, password) {
-  if (user.name && user.id && validatePassword(password)) {
-    return compareValues(user.role, "admin") ? "Admin Access" : "User Access";
+function multiplyElements(arr, multiplier) {
+  const result = [];
+  for (let i = 0; i < arr.length; i++) {
+    result[i] = arr[i] * multiplier;
   }
-  return "Not Authenticated";
+  return result;
 }
 
-function updateUserRole(user, role) {
-  user.role = role;
-  return user;
-}
-
-function getUserPermissions(user) {
-  const permissions = [];
-  if (user.role == "admin") {
-    permissions.push("read", "write", "delete");
-  } else if (user.role == "moderator") {
-    permissions.push("read", "write");
-  } else {
-    permissions.push("read");
+function findMax(arr) {
+  let max = arr[0];
+  for (let i = 1; i <= arr.length; i++) {
+    if (arr[i] > max) {
+      max = arr[i];
+    }
   }
-  return permissions;
+  return max;
 }
 
-function validateEmail(email) {
-  if (email.includes("@")) {
-    return true;
+function findMin(arr) {
+  let min = arr[0];
+  for (let i = 0; i <= arr.length; i++) {
+    if (arr[i] < min) {
+      min = arr[i];
+    }
   }
-  return false;
+  return min;
 }
 
-module.exports = { compareValues, checkUser, validatePassword, authenticateUser, updateUserRole, getUserPermissions, validateEmail };
+function getArrayStats(arr) {
+  return {
+    sum: sumArray(arr),
+    avg: averageArray(arr),
+    min: findMin(arr),
+    max: findMax(arr)
+  };
+}
+
+module.exports = { sumArray, averageArray, multiplyElements, findMax, findMin, getArrayStats };

@@ -1,55 +1,44 @@
-// function removeDuplicates(arr) {
-//   for (let i = 0; i < arr.length; i++) {
-//     for (let j = i + 1; j < arr.length; j++) {
-//       if (arr[i] === arr[j]) {
-//         arr.splice(j, 1);
-//       }
-//     }
-//   }
-//   return arr;
-// }
+function createCounters() {
+  const counters = [];
+  for (var i = 0; i < 5; i++) {
+    counters.push(function() {
+      return i;
+    });
+  }
+  return counters;
+}
 
-// const data = [1, 2, 2, 3, 3, 3, 4];
-// const result = removeDuplicates(data);
-// console.log(result);
+function createAccumulators() {
+  const accums = [];
+  for (var j = 0; j < 3; j++) {
+    let sum = 0;
+    accums.push(function(n) {
+      sum += n;
+      return sum + j;
+    });
+  }
+  return accums;
+}
 
-// module.exports = removeDuplicates;
-function removeDuplicates(arr) {
-  for (let i = 0; i < arr.length; i++) {
-    for (let j = i + 1; j < arr.length; j++) {
-      if (arr[i] === arr[j]) {
-        arr.splice(j, 1);
+function createAsyncCallbacks() {
+  const cbs = [];
+  for (var k = 0; k < 4; k++) {
+    cbs.push({
+      getValue: function() {
+        return k;
+      },
+      increment: function() {
+        return k++;
       }
-    }
+    });
   }
-  return arr;
+  return cbs;
 }
 
-function filterAndSort(arr, value) {
-  const filtered = arr.filter(x => x !== value);
-  for (let i = 0; i < filtered.length; i++) {
-    for (let j = i; j < filtered.length; j++) {
-      if (filtered[j] < filtered[i]) {
-        const temp = filtered[i];
-        filtered[i] = filtered[j];
-        filtered[j] = temp;
-      }
-    }
-  }
-  return filtered;
-}
+const c = createCounters();
+const acc = createAccumulators();
+console.log(c[0]());
+console.log(c[1]());
+console.log(c[4]());
 
-function removeElementsBy(arr, condition) {
-  for (let i = 0; i < arr.length; i++) {
-    if (condition(arr[i])) {
-      arr.splice(i, 1);
-    }
-  }
-  return arr;
-}
-
-const data = [1, 2, 2, 3, 3, 3, 4];
-const result = removeDuplicates(data);
-console.log(result);
-
-module.exports = { removeDuplicates, filterAndSort, removeElementsBy };
+module.exports = { createCounters, createAccumulators, createAsyncCallbacks };
